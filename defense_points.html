@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>双人答辩知识点提纲</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 800px;
+    font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+    background: #eef2f7;
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+  }
+  .poster { width: 800px; padding-bottom: 24px; }
+
+  /* ---------- 头部 ---------- */
+  .header {
+    background: linear-gradient(135deg, #14273f 0%, #1d4ed8 100%);
+    color: #fff;
+    padding: 30px 34px 26px;
+  }
+  .header .kicker {
+    font-size: 12px; letter-spacing: 3px; color: #93c5fd;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .header h1 { font-size: 30px; font-weight: 700; letter-spacing: 1px; }
+  .header .sub {
+    margin-top: 10px; font-size: 13px; color: #cbd5e1; line-height: 1.6;
+  }
+  .header .sub b { color: #fbbf24; }
+
+  /* ---------- 考点条 ---------- */
+  .exam-bar {
+    display: flex; gap: 10px; padding: 16px 24px 0; background: #eef2f7;
+  }
+  .exam-chip {
+    flex: 1; background: #fff; border-radius: 10px; padding: 10px 12px;
+    box-shadow: 0 2px 6px rgba(15,23,42,.06);
+    border-left: 4px solid #2563eb;
+  }
+  .exam-chip .no { font-size: 10px; color: #94a3b8; font-weight: 700; }
+  .exam-chip .name { font-size: 13px; font-weight: 700; margin-top: 2px; }
+  .exam-chip.c1 { border-color: #f97316; }
+  .exam-chip.c2 { border-color: #8b5cf6; }
+  .exam-chip.c3 { border-color: #2563eb; }
+  .exam-chip.c4 { border-color: #db2777; }
+
+  /* ---------- 提示条 ---------- */
+  .note-bar {
+    margin: 12px 24px 0; background: #fffbeb; border: 1px solid #fde68a;
+    border-radius: 10px; padding: 11px 16px; font-size: 12.5px;
+    color: #92400e; line-height: 1.65;
+  }
+  .note-bar b { color: #b45309; }
+
+  /* ---------- 通用板块 ---------- */
+  .section { margin: 16px 24px 0; }
+  .sec-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 17px; font-weight: 800; margin-bottom: 10px;
+  }
+  .sec-title .dot { width: 6px; height: 20px; border-radius: 3px; background: #1d4ed8; }
+  .sec-title small { font-size: 11px; font-weight: 400; color: #94a3b8; margin-left: auto; }
+
+  /* ---------- 时间分配 ---------- */
+  .timeline { background: #fff; border-radius: 12px; padding: 16px 18px; box-shadow: 0 2px 8px rgba(15,23,42,.06); }
+  .tl-row { display: flex; align-items: center; gap: 10px; }
+  .tl-row + .tl-row { margin-top: 12px; }
+  .tl-who {
+    width: 74px; flex-shrink: 0; text-align: center; border-radius: 8px;
+    padding: 8px 0; font-size: 13px; font-weight: 800; color: #fff;
+  }
+  .tl-who.a { background: #2563eb; }
+  .tl-who.b { background: #0d9488; }
+  .tl-who span { display: block; font-size: 10px; font-weight: 400; opacity: .85; }
+  .tl-blocks { display: flex; flex: 1; gap: 6px; }
+  .tl-block {
+    border-radius: 8px; padding: 7px 6px; font-size: 11px; text-align: center;
+    background: #eff6ff; color: #1e40af; line-height: 1.45; flex: 1;
+  }
+  .tl-block b { display: block; font-size: 10px; color: #64748b; font-weight: 600; }
+  .tl-block.teal { background: #ecfdf5; color: #065f46; }
+
+  /* ---------- 知识点卡片 ---------- */
+  .card {
+    background: #fff; border-radius: 12px; padding: 16px 18px 15px;
+    box-shadow: 0 2px 8px rgba(15,23,42,.06); margin-bottom: 10px;
+    border-top: 3px solid #cbd5e1;
+  }
+  .card.p1 { border-top-color: #2563eb; }
+  .card.p2 { border-top-color: #0d9488; }
+  .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+  .card-num {
+    width: 22px; height: 22px; border-radius: 6px; background: #eff6ff; color: #1d4ed8;
+    font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .card.p2 .card-num { background: #ecfdf5; color: #0f766e; }
+  .card-title { font-size: 14.5px; font-weight: 800; }
+  .card-time {
+    margin-left: auto; font-size: 10.5px; color: #64748b; background: #f1f5f9;
+    border-radius: 20px; padding: 2px 9px; font-weight: 600;
+  }
+  .card-tag {
+    font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px;
+    background: #fef3c7; color: #92400e; margin-left: 6px;
+  }
+  ul.pts { list-style: none; }
+  ul.pts li {
+    position: relative; padding-left: 14px; font-size: 12.5px; line-height: 1.75;
+    color: #334155; margin-bottom: 3px;
+  }
+  ul.pts li::before {
+    content: ''; position: absolute; left: 0; top: 9px;
+    width: 5px; height: 5px; border-radius: 50%; background: #93c5fd;
+  }
+  .card.p2 ul.pts li::before { background: #5eead4; }
+  ul.pts li b { color: #0f172a; }
+  .hl { color: #b45309; font-weight: 700; }
+  .quote {
+    margin-top: 8px; background: #f8fafc; border-left: 3px solid #94a3b8;
+    border-radius: 0 8px 8px 0; padding: 8px 12px; font-size: 12px;
+    color: #475569; line-height: 1.7;
+  }
+  .quote b { color: #1e293b; }
+
+  /* ---------- 模块速查 ---------- */
+  .module-box {
+    background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px;
+    padding: 12px 16px; font-size: 12px; color: #075985; line-height: 1.8;
+  }
+  .module-box b { color: #0369a1; }
+
+  /* ---------- 追问 ---------- */
+  .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .qa {
+    background: #fff; border-radius: 10px; padding: 10px 12px;
+    box-shadow: 0 1px 4px rgba(15,23,42,.05); font-size: 11.5px; line-height: 1.65;
+  }
+  .qa .q { font-weight: 800; color: #b91c1c; display: block; margin-bottom: 3px; }
+  .qa .a { color: #475569; }
+
+  /* ---------- 提醒 ---------- */
+  .tips { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 13px 16px; }
+  .tips li {
+    list-style: none; position: relative; padding-left: 14px;
+    font-size: 12px; color: #7c2d12; line-height: 1.8;
+  }
+  .tips li::before { content: ''; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: #fb923c; }
+
+  .footer {
+    margin: 18px 24px 0; text-align: center; font-size: 10.5px; color: #94a3b8;
+    padding-top: 12px; border-top: 1px dashed #cbd5e1; line-height: 1.8;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- 头部 -->
+  <div class="header">
+    <div class="kicker">Project Defense · Knowledge Sheet</div>
+    <h1>双人答辩知识点提纲</h1>
+    <div class="sub">
+      总时长 <b>≤ 5 分钟</b> ｜ 2 人分工讲解 ｜ 覆盖 Git · 基础组件 · 分工 · 界面 四大约束<br>
+      系统架构：前端界面（模块 a/b/c/d） + 后台服务 + MySQL 表结构
+    </div>
+  </div>
+
+  <!-- 四考点 -->
+  <div class="exam-bar">
+    <div class="exam-chip c1"><div class="no">考点 ①</div><div class="name">Git 协作</div></div>
+    <div class="exam-chip c2"><div class="no">考点 ②</div><div class="name">基础组件</div></div>
+    <div class="exam-chip c3"><div class="no">考点 ③</div><div class="name">分工合理</div></div>
+    <div class="exam-chip c4"><div class="no">考点 ④</div><div class="name">界面美观</div></div>
+  </div>
+
+  <!-- 提示 -->
+  <div class="note-bar">
+    <b>关键提示：</b>老师可能从模块 a / b / c / d 中<b>随机抽 1~2 个</b>功能点提问 —— 每个模块都要能在 30 秒内说清：<b>功能是什么 → 用了哪些基础组件 → 对应哪张表 / 哪个接口</b>。
+  </div>
+
+  <!-- 时间分配 -->
+  <div class="section">
+    <div class="sec-title"><span class="dot"></span>时间分配总览（总 5:00）<small>控时优先，到点自然收尾</small></div>
+    <div class="timeline">
+      <div class="tl-row">
+        <div class="tl-who a">A 同学<span>0:00 – 2:30</span></div>
+        <div class="tl-blocks">
+          <div class="tl-block"><b>0:00–0:30</b>开场 · 架构</div>
+          <div class="tl-block"><b>0:30–1:30</b>考点③ 分工</div>
+          <div class="tl-block"><b>1:30–2:30</b>考点① Git</div>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-who b">B 同学<span>2:30 – 5:00</span></div>
+        <div class="tl-blocks">
+          <div class="tl-block teal"><b>2:30–3:30</b>考点② 组件</div>
+          <div class="tl-block teal"><b>3:30–4:15</b>考点④ 界面</div>
+          <div class="tl-block teal"><b>4:15–4:45</b>后台 · 表</div>
+          <div class="tl-block teal"><b>4:45–5:00</b>收尾</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A 同学 -->
+  <div class="section">
+    <div class="sec-title"><span class="dot" style="background:#2563eb"></span>A 同学 · 开场 / 分工 / Git<small>0:00 – 2:30</small></div>
+
+    <div class="card p1">
+      <div class="card-head">
+        <div class="card-num">1</div><div class="card-title">开场与系统架构</div>
+        <div class="card-time">30 秒</div>
+      </div>
+      <ul class="pts">
+        <li><b>一句话定位：</b>〔项目名〕是一个面向〔用户/场景〕的 Web 系统，核心解决〔核心问题〕。</li>
+        <li><b>三层架构：</b>前端页面（功能模块 a / b / c / d）→ 后台服务（API）→ MySQL 数据库。</li>
+        <li><b>技术栈：</b>前端〔框架 + 组件库〕 ｜ 后端〔框架〕 ｜ 数据库 MySQL〔版本〕。</li>
+      </ul>
+      <div class="quote"><b>话术：</b>「我们的系统由前端、后台、数据库三层组成，前端按 a、b、c、d 四个模块划分，后台统一提供接口，数据存 MySQL，下面我讲分工和 Git 协作。」</div>
+    </div>
+
+    <div class="card p1">
+      <div class="card-head">
+        <div class="card-num">2</div><div class="card-title">分工说明</div>
+        <div class="card-tag">考点 ③</div>
+        <div class="card-time">60 秒</div>
+      </div>
+      <ul class="pts">
+        <li><b>分工方式：</b>按端分工（我 → 前端页面 + 公共组件；搭档 → 后台接口 + 数据库），或按模块分工（a/b vs c/d），二选一说明即可。</li>
+        <li><b>为什么合理：</b>① 职责不重叠；② 工作量基本均衡；③ 接口先行、共同约定字段；④ 联调阶段一起排错。</li>
+        <li><b>佐证材料：</b>git 提交记录（各人提交模块可查）+ 接口文档 + 页面归属截图。</li>
+      </ul>
+      <div class="quote"><b>话术：</b>「我负责〔模块/端〕，搭档负责〔模块/端〕，开工前我们先定好接口文档，开发中互不阻塞，联调时一起排查问题，所以分工是清晰且均衡的。」</div>
+    </div>
+
+    <div class="card p1">
+      <div class="card-head">
+        <div class="card-num">3</div><div class="card-title">Git 版本协作</div>
+        <div class="card-tag">考点 ①</div>
+        <div class="card-time">60 秒</div>
+      </div>
+      <ul class="pts">
+        <li><b>基本工作流：</b><code>clone → add → commit → push</code>，更新代码用 <code>pull</code>，养成先拉后推习惯。</li>
+        <li><b>分支策略：</b>main 保持可运行 ｜ dev 日常开发 ｜ feature/功能名 开发新功能，完成后合并。</li>
+        <li><b>commit 规范：</b>前缀区分类型 —— <code>feat:</code> 新功能 / <code>fix:</code> 修复 / <code>docs:</code> 文档 / <code>style:</code> 样式，提交信息一眼可读。</li>
+        <li><b>冲突处理：</b>pull 出现冲突 → 定位冲突文件手动合并 → 标记解决 → 重新提交推送。</li>
+        <li><b>分工佐证：</b><code>git log --author</code> 可查各自提交记录，证明两人都真实参与开发。</li>
+      </ul>
+      <div class="quote"><b>可能追问：</b>revert 与 reset 区别？→ revert 生成反向提交、保留历史更安全；reset 直接移动 HEAD、适合本地未推送的提交。</div>
+    </div>
+  </div>
+
+  <!-- B 同学 -->
+  <div class="section">
+    <div class="sec-title"><span class="dot" style="background:#0d9488"></span>B 同学 · 组件 / 界面 / 后台<small>2:30 – 5:00</small></div>
+
+    <div class="card p2">
+      <div class="card-head">
+        <div class="card-num">4</div><div class="card-title">基础组件的掌握与使用</div>
+        <div class="card-tag">考点 ②</div>
+        <div class="card-time">60 秒</div>
+      </div>
+      <ul class="pts">
+        <li><b>表单组件：</b>双向绑定（v-model / 受控组件）+ 校验规则 rules + 重置与提交。</li>
+        <li><b>表格组件：</b>列配置、数据渲染、分页 pagination、搜索筛选与排序。</li>
+        <li><b>弹窗 / 抽屉：</b>显隐状态控制 + 插槽自定义内容 + 关闭回调。</li>
+        <li><b>路由：</b>路由表配置、编程式跳转、登录守卫（未登录拦截）。</li>
+        <li><b>网络请求：</b>axios 统一封装 —— baseURL、请求/响应拦截器、错误统一提示。</li>
+        <li><b>封装思想：</b>抽公共组件解决<b>复用、解耦、可维护</b>，能现场举 1 个自己封装的组件（如搜索栏 / 上传组件）。</li>
+      </ul>
+      <div class="quote"><b>答题思路：</b>「组件 ≠ 会用 API，先讲<b>解决什么问题</b>，再讲<b>关键属性 / 事件 / 插槽</b>，最后讲<b>我怎么封装复用</b>。」</div>
+    </div>
+
+    <div class="card p2">
+      <div class="card-head">
+        <div class="card-num">5</div><div class="card-title">界面美观的设计落地</div>
+        <div class="card-tag">考点 ④</div>
+        <div class="card-time">45 秒</div>
+      </div>
+      <ul class="pts">
+        <li><b>布局：</b>元素对齐、留白呼吸感、视觉层次（标题 &gt; 正文 &gt; 辅助信息）。</li>
+        <li><b>配色：</b>1 个主色 + 中性灰阶，状态色统一（红=错误 / 绿=成功 / 黄=警告），对比度达标。</li>
+        <li><b>一致性：</b>统一组件库风格、统一间距（8px 倍数）、统一字体层级。</li>
+        <li><b>交互反馈：</b>hover 态、loading 加载、空数据占位、错误 toast、危险操作二次确认。</li>
+        <li><b>可用性：</b>导航清晰、操作路径短、主按钮视觉突出。</li>
+      </ul>
+    </div>
+
+    <div class="card p2">
+      <div class="card-head">
+        <div class="card-num">6</div><div class="card-title">后台服务与 MySQL 表结构</div>
+        <div class="card-time">30 秒</div>
+      </div>
+      <ul class="pts">
+        <li><b>表设计三步：</b>找实体 → 定字段/类型 → 建关系（主键、外键），满足三范式、必要时反范式冗余。</li>
+        <li><b>规范：</b>自增 id、create_time / update_time、字段命名 snake_case、高频查询字段加索引。</li>
+        <li><b>接口：</b>RESTful 风格（GET 查 / POST 增 / PUT 改 / DELETE 删），统一返回 <code>{code, message, data}</code>，入参做校验。</li>
+        <li><b>答法：</b>挑 1 张<b>核心表</b>讲清字段含义 + 挑 1 个<b>接口</b>讲清入参、出参、业务逻辑。</li>
+      </ul>
+    </div>
+
+    <div class="card p2">
+      <div class="card-head">
+        <div class="card-num">7</div><div class="card-title">收尾总结</div>
+        <div class="card-time">15 秒</div>
+      </div>
+      <ul class="pts">
+        <li>一句话回顾：<b>功能完整、分工清晰、协作规范</b>，并说明后续可优化方向（如性能、体验）。</li>
+        <li>致谢评委，预留提问时间。</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 模块速查 -->
+  <div class="section">
+    <div class="sec-title"><span class="dot" style="background:#0369a1"></span>模块 a/b/c/d 速查模板（被抽查时用）</div>
+    <div class="module-box">
+      每个模块准备三句话：<b>① 功能</b> ——「这个模块用于……」（一句话）；<b>② 组件</b> ——「主要用到了〔表格 / 表单 / 弹窗 / 路由〕等基础组件」；<b>③ 数据</b> ——「数据来自〔表名〕，通过〔接口名〕获取，接口参数是……」。<br>
+      提前把 4 个模块各写一张小卡片，答辩前 10 分钟过一遍即可。
+    </div>
+  </div>
+
+  <!-- 追问速答 -->
+  <div class="section">
+    <div class="sec-title"><span class="dot" style="background:#b91c1c"></span>高频追问速答</div>
+    <div class="qa-grid">
+      <div class="qa"><span class="q">Q：这个功能用什么组件实现的？</span><span class="a">说组件名 + 关键属性 + 数据从哪来（接口/状态），别只报名字。</span></div>
+      <div class="qa"><span class="q">Q：表为什么这么设计？</span><span class="a">从实体关系入手：有哪些实体、字段对应什么业务含义、为什么拆表。</span></div>
+      <div class="qa"><span class="q">Q：Git 冲突怎么解决的？</span><span class="a">pull → 定位冲突文件 → 手动合并保留双方改动 → 提交推送。</span></div>
+      <div class="qa"><span class="q">Q：两人分工工作量均衡吗？</span><span class="a">按模块/端拆分 + 接口先行 + 联调协作，用提交记录佐证。</span></div>
+      <div class="qa"><span class="q">Q：界面配色怎么定的？</span><span class="a">主色 + 中性色 + 状态色三色体系，全站统一，保证对比度与一致性。</span></div>
+      <div class="qa"><span class="q">Q：功能报错怎么排查？</span><span class="a">看控制台/网络请求 → 判断前端还是接口问题 → 查后端日志与 SQL → 定位修复。</span></div>
+    </div>
+  </div>
+
+  <!-- 临场提醒 -->
+  <div class="section">
+    <div class="sec-title"><span class="dot" style="background:#ea580c"></span>临场提醒</div>
+    <ul class="tips">
+      <li>提前备好 <b>git log 截图、页面截图、接口文档</b>，被问分工/协作时直接展示。</li>
+      <li>不会的题：<b>讲思路 + 承认未完善</b>，不硬编；评委更看重思考过程。</li>
+      <li>严格控制时间：<b>5 分钟到点自然收尾</b>，不拖堂。</li>
+      <li>文中 <b>〔 〕占位</b>需按你们项目实际内容替换（项目名、技术栈、表名、接口名）。</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    双人答辩知识点提纲 · 总时长 ≤ 5 分钟 ｜ 依据评审四要点：Git · 基础组件 · 分工 · 界面<br>
+    建议答辩前两人各自对练 2 遍，卡准时间节点
+  </div>
+
+</div>
+</body>
+</html>
